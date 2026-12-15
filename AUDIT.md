@@ -22,5 +22,5 @@ startup, `/health`, `/ready`, bounded `/predict`) + `drift` (per-feature PSI).
 CLI: `mlops-practice train|evaluate|drift`. Deps slimmed to
 numpy/pandas/scikit-learn/joblib/FastAPI (no TF/transformers).
 
-Gates: ruff ✓ | pytest 14 ✓ (89% cov) | bench +30.25pp→+34.77pp vs dummy ✓ | docker build+run /health /ready ✓
+Gates: ruff ✓ | pytest 16 ✓ (89% cov) | bench +30.25pp→+34.77pp vs dummy ✓ | docker build+run /health /ready ✓
 Needs human: for real data, replace synthetic generator in `data.make_synthetic`, review DATASET_CARD/MODEL_CARD, and sign artifacts before loading any you did not produce (pickle warning in SECURITY.md).

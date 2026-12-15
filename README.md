@@ -24,7 +24,7 @@ PYTHONPATH=src python benchmarks/bench.py
 | 2,000 | 80.25% | 50.00% | **+30.25 pp** | 0.8049 |
 | 50,000 | 84.80% | 50.03% | **+34.77 pp** | 0.8470 |
 
-Tests: **14 passing**, 89% coverage (`src/mlops_practice`).
+Tests: **16 passing**, 89% coverage (`src/mlops_practice`).
 
 ## What improved — X improved Y by doing Z
 | X (before) | Improved Y (after) | By doing Z |
@@ -33,7 +33,7 @@ Tests: **14 passing**, 89% coverage (`src/mlops_practice`).
 | Unbounded `/generate`, no health | Validated serving | Model loaded once at startup (checksum-verified), `/health`+`/ready`, feature-count validation (422) |
 | Nothing reproducible | Seeded, gated, versioned runs | `TrainConfig` (seed/sizes/gate) + stratified splits + F1 gate (failed runs register nothing) + registry `v001…` with model cards & SHA-256 |
 | Scaler-before-split leakage risk (typical template pattern) | Leakage-safe preprocessing | `StandardScaler` inside the sklearn Pipeline (fit on train only) |
-| 0 tests | **14 tests (TDD+BDD), 89% cov** | Unit (split determinism, PSI, config), integration (train→register→tamper-reject, serving, CLI), Gherkin scenarios in `tests/bdd/` |
+| 0 tests | **16 tests (TDD+BDD), 89% cov** | Unit (split determinism, PSI, config), integration (train→register→tamper-reject, serving, CLI), Gherkin scenarios in `tests/bdd/` |
 | Accuracy unmeasured | **+30.25→+34.77 pp vs dummy** | `benchmarks/bench.py`: production Pipeline vs majority-class baseline across 2k/10k/50k samples |
 
 ## Architecture

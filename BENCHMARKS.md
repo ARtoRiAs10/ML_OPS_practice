@@ -22,5 +22,5 @@ and cheaply at this size. Live/virtualised hardware differs; rerun locally.
 
 | Gate | Before (template) | After |
 |---|---|---|
-| Tests | 0 | **14 passing** (unit + integration/serving + 2 BDD scenarios), **89% coverage** of `src/mlops_practice` |
+| Tests | 0 | **16 passing** (unit + integration/serving + 2 BDD scenarios), **89% coverage** of `src/mlops_practice` |
 | Docker smoke | EOL python:3.8, TF/GPT-2 at import | python:3.12-slim, trains+verifies artifact at build, `/health`+`/ready` 200 (verified with `docker run`) |
