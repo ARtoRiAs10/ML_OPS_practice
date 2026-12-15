@@ -48,3 +48,20 @@ def test_csv_schema_validation(tmp_path):
         load_csv(str(bad))
     good = tmp_path / "good.csv"; df.to_csv(good, index=False)
     X2, _y2 = load_csv(str(good)); assert X2.shape == X.shape
+
+
+def test_tiny_overfit_memorizes_ten_examples():
+    """SKILL Module C smoke: the pipeline can overfit 10 examples (sanity of fit path)."""
+    cfg = TrainConfig(n_samples=200, n_features=5, n_informative=3, seed=7)
+    X, y = make_synthetic(cfg)
+    m = build_pipeline(cfg.seed).fit(X.iloc[:10], y.iloc[:10])
+    assert m.score(X.iloc[:10], y.iloc[:10]) == 1.0
+
+
+def test_rollback_loads_specific_version(tmp_path):
+    cfg = TrainConfig(n_samples=1000, artifact_dir=str(tmp_path / "a"))
+    train(cfg); train(cfg)
+    _, _metrics, vdir = Registry(cfg.artifact_dir).load_version(cfg.model_name, 1)
+    assert vdir.name == "v001"
+    with pytest.raises(FileNotFoundError):
+        Registry(cfg.artifact_dir).load_version(cfg.model_name, 99)

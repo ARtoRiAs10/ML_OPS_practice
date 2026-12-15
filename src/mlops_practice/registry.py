@@ -42,11 +42,20 @@ class Registry:
         (vdir / "checksums.json").write_text(json.dumps(checks, indent=2))
         return vdir
 
+    def load_version(self, name: str, version: int, verify: bool = True):
+        """Load a specific version (rollback path: serving can pin a known-good version)."""
+        versions = self._versions(name)
+        if version not in versions:
+            raise FileNotFoundError(f"no version v{version:03d} for {name!r}; have {versions}")
+        return self._load(self.root / name / f"v{version:03d}", verify)
+
     def load_latest(self, name: str, verify: bool = True):
         versions = self._versions(name)
         if not versions:
             raise FileNotFoundError(f"no registered versions for {name!r} under {self.root}")
-        vdir = self.root / name / f"v{versions[-1]:03d}"
+        return self._load(self.root / name / f"v{versions[-1]:03d}", verify)
+
+    def _load(self, vdir, verify: bool = True):
         if verify:
             checks = json.loads((vdir / "checksums.json").read_text())
             for fname, digest in checks.items():
