@@ -24,7 +24,7 @@ PYTHONPATH=src python benchmarks/bench.py
 | 2,000 | 80.25% | 50.00% | **+30.25 pp** | 0.8049 |
 | 50,000 | 84.80% | 50.03% | **+34.77 pp** | 0.8470 |
 
-Tests: **16 passing**, 89% coverage (`src/mlops_practice`).
+Tests: **19 passing**, 89% coverage of the core package (examples covered by metric-threshold tests) (`src/mlops_practice`).
 
 ## What improved — X improved Y by doing Z
 | X (before) | Improved Y (after) | By doing Z |
@@ -35,6 +35,16 @@ Tests: **16 passing**, 89% coverage (`src/mlops_practice`).
 | Scaler-before-split leakage risk (typical template pattern) | Leakage-safe preprocessing | `StandardScaler` inside the sklearn Pipeline (fit on train only) |
 | 0 tests | **16 tests (TDD+BDD), 89% cov** | Unit (split determinism, PSI, config), integration (train→register→tamper-reject, serving, CLI), Gherkin scenarios in `tests/bdd/` |
 | Accuracy unmeasured | **+30.25→+34.77 pp vs dummy** | `benchmarks/bench.py`: production Pipeline vs majority-class baseline across 2k/10k/50k samples |
+
+## Examples & tutorials (intermediate → advanced)
+| Project | Level | Lesson | Run |
+|---|---|---|---|
+| Core pipeline (`src/`, CLI) | beginner→intermediate | seeded train/gate/register/serve/drift | `mlops-practice train` |
+| `examples/churn_classification.py` | intermediate | imbalanced data: PR-AUC + recall, not accuracy (PR-AUC 0.9125, churn recall 0.8527 @16% base rate) | `PYTHONPATH=src:. python examples/churn_classification.py` |
+| `examples/house_price_regression.py` | advanced | CV mean±std RMSE (48.36±2.48), out-of-fold residual diagnostics | `PYTHONPATH=src:. python examples/house_price_regression.py` |
+| `examples/anomaly_detection.py` | advanced | IsolationForest, precision/recall @2% contamination (0.68/0.68) | `PYTHONPATH=src:. python examples/anomaly_detection.py` |
+
+Standard docs: [`tutorials/`](tutorials/README.md) — 00 architecture · 01 experiment tracking · 02 data versioning · 03 registry & rollback · 04 evaluation & gates · 05 drift monitoring · 06 deployment strategies · 07 CI/CD for ML — plus [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and the dataset/model cards.
 
 ## Architecture
 ```mermaid

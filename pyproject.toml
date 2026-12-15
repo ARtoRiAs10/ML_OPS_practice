@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mlops-practice"
-version = "1.0.0"
+version = "1.1.0"
 description = "Reproducible MLOps practice: train -> evaluate -> gate -> register -> serve (sklearn)"
 requires-python = ">=3.11"
 dependencies = [

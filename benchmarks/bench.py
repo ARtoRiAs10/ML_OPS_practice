@@ -31,5 +31,20 @@ def main():
               f"| dummy f1={m_dummy['f1']:.4f} acc={m_dummy['accuracy']:.4f}")
 
 
+def bench_examples():
+    """Advanced/intermediate example projects vs their naive baselines."""
+    import importlib.util
+    import sys
+    root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root)); sys.path.insert(0, str(root / "src"))
+    for name in ("churn_classification", "house_price_regression", "anomaly_detection"):
+        spec = importlib.util.spec_from_file_location(name, root / "examples" / f"{name}.py")
+        mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+        fn = getattr(mod, "train_" + ("churn" if name.startswith("churn") else "regression" if name.startswith("house") else "anomaly"))
+        print(name, fn())
+
+
 if __name__ == "__main__":
     main()
+    bench_examples()
+
