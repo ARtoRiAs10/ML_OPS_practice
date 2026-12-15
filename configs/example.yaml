@@ -1,0 +1,8 @@
+n_samples: 2000
+n_features: 20
+n_informative: 15
+test_size: 0.2
+seed: 42
+min_f1: 0.80
+artifact_dir: artifacts
+model_name: classifier

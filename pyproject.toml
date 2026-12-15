@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlops-practice"
+version = "1.0.0"
+description = "Reproducible MLOps practice: train -> evaluate -> gate -> register -> serve (sklearn)"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26", "pandas>=2.0", "scikit-learn>=1.4", "joblib>=1.3", "pyyaml>=6.0",
+  "fastapi>=0.115", "uvicorn[standard]>=0.30",
+]
+
+[project.scripts]
+mlops-practice = "mlops_practice.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
